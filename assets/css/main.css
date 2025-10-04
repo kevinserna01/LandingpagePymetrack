@@ -1,0 +1,377 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+  :root {
+    --robot-blue: #00d4ff;
+    --robot-cyan: #00f5ff;
+    --robot-electric: #00ffff;
+    --robot-bright: #00bfff;
+    --robot-intense: #0099ff;
+    --robot-glow: #33ccff;
+    --robot-accent: #66d9ff;
+    --robot-light: #99e6ff;
+    --robot-purple: #8b5cf6;
+    --robot-pink: #ff0080;
+    --robot-magenta: #ff00ff;
+    --dark-bg: #0a0a0a;
+    --dark-surface: #1a1a1a;
+    --dark-card: #1e1e1e;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    background: radial-gradient(ellipse at top, #1a1a2e 0%, #0a0a0a 100%);
+    min-height: 100vh;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Efectos del robot */
+  .robot-glow {
+    box-shadow: 0 0 20px var(--robot-blue), 0 0 40px var(--robot-blue), 0 0 60px var(--robot-blue);
+  }
+  
+  .robot-glow-cyan {
+    box-shadow: 0 0 20px var(--robot-cyan), 0 0 40px var(--robot-cyan), 0 0 60px var(--robot-cyan);
+  }
+  
+  .robot-glow-electric {
+    box-shadow: 0 0 20px var(--robot-electric), 0 0 40px var(--robot-electric), 0 0 60px var(--robot-electric);
+  }
+  
+  .robot-glow-bright {
+    box-shadow: 0 0 20px var(--robot-bright), 0 0 40px var(--robot-bright), 0 0 60px var(--robot-bright);
+  }
+  
+  .robot-text {
+    text-shadow: 0 0 10px var(--robot-blue), 0 0 20px var(--robot-blue), 0 0 30px var(--robot-blue);
+  }
+  
+  .neon-text-purple {
+    text-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple), 0 0 30px var(--neon-purple);
+  }
+  
+  .neon-text-cyan {
+    text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan), 0 0 30px var(--neon-cyan);
+  }
+  
+  /* Glassmorphism */
+  .glass-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  }
+  
+  .glass-card:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 245, 255, 0.1);
+  }
+  
+  /* Gradientes de texto */
+  .gradient-text {
+    background: linear-gradient(45deg, var(--robot-blue), var(--robot-cyan), var(--robot-electric));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.8), 0 0 40px rgba(0, 212, 255, 0.6), 0 0 60px rgba(0, 212, 255, 0.4);
+    filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5));
+  }
+  
+  .gradient-text-blue {
+    background: linear-gradient(45deg, var(--robot-blue), var(--robot-bright));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 15px rgba(0, 212, 255, 0.7), 0 0 30px rgba(0, 212, 255, 0.5);
+    filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.4));
+  }
+  
+  .gradient-text-cyan {
+    background: linear-gradient(45deg, var(--robot-cyan), var(--robot-electric));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 15px rgba(0, 245, 255, 0.7), 0 0 30px rgba(0, 245, 255, 0.5);
+    filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.4));
+  }
+  
+  /* Botones */
+  .btn-primary {
+    background: linear-gradient(to right, var(--robot-blue), var(--robot-cyan));
+    color: white;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+  }
+  
+  .btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.5), 0 0 60px rgba(0, 212, 255, 0.3);
+  }
+  
+  .btn-secondary {
+    border: 2px solid var(--robot-blue);
+    color: var(--robot-blue);
+    font-weight: 600;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    background: transparent;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-secondary:hover {
+    background-color: var(--robot-blue);
+    color: white;
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+  }
+  
+  /* Efectos de partículas */
+  .particle {
+    position: absolute;
+    background: var(--neon-blue);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+    opacity: 0.7;
+  }
+  
+  .particle:nth-child(odd) {
+    background: var(--neon-purple);
+    animation-duration: 8s;
+  }
+  
+  .particle:nth-child(3n) {
+    background: var(--neon-cyan);
+    animation-duration: 10s;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+  }
+  
+  /* Efectos de hover */
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 245, 255, 0.2);
+  }
+  
+  
+  /* Efectos de hover mejorados */
+  .hover-glow:hover {
+    box-shadow: 
+      0 0 20px currentColor,
+      0 0 40px currentColor,
+      0 0 60px currentColor;
+    transform: scale(1.05);
+  }
+  
+  /* Efectos de texto animado */
+  .text-shimmer {
+    background: linear-gradient(
+      90deg,
+      #00f5ff 0%,
+      #8b5cf6 25%,
+      #06ffa5 50%,
+      #ff0080 75%,
+      #00f5ff 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  
+  /* Efectos de partículas de fondo */
+  .bg-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(6, 255, 165, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  
+  /* Efectos de scroll */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+  }
+  
+  .scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Efectos de botón mejorados */
+  .btn-cyber {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(45deg, #00f5ff, #8b5cf6);
+    border: 2px solid #00f5ff;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-cyber::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+  }
+  
+  .btn-cyber:hover::before {
+    left: 100%;
+  }
+  
+  .btn-cyber:hover {
+    box-shadow: 
+      0 0 20px #00f5ff,
+      0 0 40px #00f5ff,
+      inset 0 0 20px rgba(0, 245, 255, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  /* Efectos de tarjeta mejorados */
+  .card-holographic {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  
+  .card-holographic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00f5ff, transparent);
+    animation: scan-line 3s ease-in-out infinite;
+  }
+  
+  @keyframes scan-line {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  
+/* Efectos holográficos adicionales */
+.holographic-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.holographic-glow::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(0, 245, 255, 0.1), transparent);
+  animation: holographic-sweep 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cyber-border {
+  position: relative;
+  border: 1px solid rgba(0, 245, 255, 0.3);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cyber-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.5), transparent);
+  animation: cyber-scan 3s ease-in-out infinite;
+}
+
+.energy-pulse {
+  animation: energy-pulse 2s ease-in-out infinite;
+}
+
+@keyframes holographic-sweep {
+  0% {
+    transform: rotate(0deg) translateX(-100%);
+  }
+  100% {
+    transform: rotate(360deg) translateX(100%);
+  }
+}
+
+@keyframes cyber-scan {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes energy-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 245, 255, 0.6);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .text-6xl { font-size: 3rem; }
+  .text-8xl { font-size: 4rem; }
+}
+}
+

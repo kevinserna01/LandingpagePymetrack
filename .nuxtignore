@@ -1,0 +1,7 @@
+# Ignore files
+node_modules
+.git
+.nuxt
+.output
+dist
+*.log
